@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shinam Ijara — O'zbekistondagi Eng Yaxshi Kvartiralar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Maxsus animatsiyalar va hover effektlar */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Karta hover effekti */
+        .property-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.18);
+        }
+
+        .property-card img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .property-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Scroll Reveal animatsiyasi */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tugma pulsatsiya va hover */
+        .btn-glow {
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
+            transform: translateY(-2px);
+        }
+        .btn-glow:active {
+            transform: translateY(0);
+        }
+
+        /* Toast xabarnoma animatsiyasi */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .toast-enter {
+            animation: slideInRight 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Modal animatsiyasi */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Navigatsiya paneli (Sticky Navbar) -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#bosh-sahifa" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-house-chimney text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Shinam<span class="text-blue-600">Ijara</span></span>
+                        <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Ishonchli uylar markazi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop menyu -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#bosh-sahifa" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Bosh sahifa</a>
+                    <a href="#kvartiralar" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Kvartiralar</a>
+                    <a href="#afzalliklar" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Afzalliklar</a>
+                    <a href="#buyurtma" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 btn-glow">
+                        Buyurtma berish
+                    </a>
+                </nav>
+
+                <!-- Mobil menyu tugmasi -->
+                <button id="mobile-menu-btn" aria-label="Menyuni ochish" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil menyu ro'yxati -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#bosh-sahifa" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Bosh sahifa</a>
+            <a href="#kvartiralar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Kvartiralar</a>
+            <a href="#afzalliklar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600">Afzalliklar</a>
+            <a href="#buyurtma" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white text-center">Buyurtma berish</a>
+        </div>
+    </header>
+
+    <!-- Hero Bo'limi -->
+    <section id="bosh-sahifa" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-20 lg:py-28">
+        <!-- Orqa fon dekoratsiyasi -->
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-3/5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Suv, gaz va elektrdan muammosiz xonadonlar
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Orzuingizdagi <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">shinam uyni</span> oson ijaraga oling
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    O'zbekistonning barcha yirik shaharlarida zamonaviy ta'mirlangan, barcha qulayliklarga ega kvartira va hovlilar. Vositachilarsiz, halol narxlarda!
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#kvartiralar" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base btn-glow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> Kvartiralarni ko'rish
+                    </a>
+                    <a href="#buyurtma" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-paper-plane"></i> Tezkor buyurtma
+                    </a>
+                </div>
+            </div>
+
+            <!-- Statistika kartochkasi -->
+            <div class="lg:w-2/5 w-full max-w-md bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="grid grid-cols-2 gap-6 text-center">
+                    <div class="p-4 rounded-2xl bg-white/5">
+                        <div class="text-3xl font-extrabold text-blue-400">150+</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1">Tayyor xonadonlar</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5">
+                        <div class="text-3xl font-extrabold text-emerald-400">100%</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1">Suv va gaz kafolati</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5">
+                        <div class="text-3xl font-extrabold text-cyan-400">16 ta</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1">Shaharlar bo'ylab</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5">
+                        <div class="text-3xl font-extrabold text-amber-400">24/7</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-1">Tezkor aloqa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kvartiralar Bo'limi -->
+    <section id="kvartiralar" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Eng sara takliflar</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Ijara uchun xonadonlar</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Har bir xonadon tekshirilgan. Xonalar rasmini kattalashtirib ko'rishingiz yoki darhol ijaraga olishingiz mumkin.
+            </p>
+        </div>
+
+        <!-- Kvartiralar Gridi (JS orqali to'ldiriladi) -->
+        <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Kartochkalar JavaScript orqali yuklanadi -->
+        </div>
+    </section>
+
+    <!-- Afzalliklar Bo'limi -->
+    <section id="afzalliklar" class="py-16 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Nima uchun biz?</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Bizning asosiy afzalliklarimiz</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">Suv va gaz doimiy</h3>
+                    <p class="text-sm text-slate-600 mt-2">Barcha uylarimizda issiq/sovuq suv, tabiiy gaz va isitish tizimi uzluksiz ishlaydi.</p>
+                </div>
+
+                <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">Rasmiy shartnoma</h3>
+                    <p class="text-sm text-slate-600 mt-2">Har bir ijara kelishuvi qonuniy va shaffof tarzda rasmiylashtiriladi.</p>
+                </div>
+
+                <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-200 hover:bg-amber-50/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">To'liq jihozlangan</h3>
+                    <p class="text-sm text-slate-600 mt-2">Yangi mebel, kir yuvish mashinasi, muzlatkich, konditsioner va tezkor Wi-Fi mavjud.</p>
+                </div>
+
+                <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-purple-200 hover:bg-purple-50/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">Tezkor Telegram aloqa</h3>
+                    <p class="text-sm text-slate-600 mt-2">Buyurtmangiz darhol operatorlarimizga yetib boradi va 10 daqiqada bog'lanamiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyurtma Berish Formasi -->
+    <section id="buyurtma" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 sm:px-10 py-8 text-white">
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Ijaraga buyurtma berish</h2>
+                <p class="text-blue-100 text-sm sm:text-base mt-1">Ma'lumotlaringizni kiriting, biz siz bilan tez orada bog'lanamiz.</p>
+            </div>
+
+            <form id="booking-form" class="p-6 sm:p-10 space-y-6">
+                <!-- Ism va Familiya alohida -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="firstName" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Ism <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Masalan: Jasur"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-slate-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Familiya <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-regular fa-id-card"></i>
+                            </span>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Masalan: Karimov"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-slate-800">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telefon raqam +998 bilan -->
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">
+                        Telefon raqam <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <input type="tel" id="phone" name="phone" required value="+998 " maxlength="17" placeholder="+998 90 123 45 67"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-slate-800 font-medium">
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1.5">Format: +998 90 123 45 67</p>
+                </div>
+
+                <!-- Qaysi uyni ijaraga olmoqchisiz? -->
+                <div>
+                    <label for="selectedProperty" class="block text-sm font-semibold text-slate-700 mb-2">
+                        Qaysi uyni ijaraga olmoqchisiz? (Tanlangan ijara) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-house"></i>
+                        </span>
+                        <select id="selectedProperty" name="selectedProperty" required
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-slate-800 bg-white">
+                            <option value="" disabled selected>-- Xonadonni tanlang --</option>
+                            <!-- Variantlar JS orqali yuklanadi -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Manzil / Shahar (Barcha shaharlar) -->
+                <div>
+                    <label for="city" class="block text-sm font-semibold text-slate-700 mb-2">
+                        Manzil / Shahar <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <select id="city" name="city" required
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-slate-800 bg-white">
+                            <option value="" disabled selected>-- Shaharni tanlang --</option>
+                            <option value="Toshkent">Toshkent</option>
+                            <option value="Samarqand">Samarqand</option>
+                            <option value="Buxoro">Buxoro</option>
+                            <option value="Andijon">Andijon</option>
+                            <option value="Farg'ona">Farg'ona</option>
+                            <option value="Namangan">Namangan</option>
+                            <option value="Nukus">Nukus</option>
+                            <option value="Urganch">Urganch</option>
+                            <option value="Qarshi">Qarshi</option>
+                            <option value="Termiz">Termiz</option>
+                            <option value="Navoiy">Navoiy</option>
+                            <option value="Jizzax">Jizzax</option>
+                            <option value="Guliston">Guliston</option>
+                            <option value="Qo'qon">Qo'qon</option>
+                            <option value="Marg'ilon">Marg'ilon</option>
+                            <option value="Chirchiq">Chirchiq</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Yuborish tugmasi -->
+                <button type="submit" id="submit-btn"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base btn-glow flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Buyurtmani yuborish</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 text-white font-bold text-lg">
+                <i class="fa-solid fa-house-chimney text-blue-500"></i>
+                <span>ShinamIjara</span>
+            </div>
+            <p class="text-sm text-center sm:text-left">&copy; 2026 ShinamIjara. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Xonadonni batafsil ko'rish Modali -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm modal-backdrop">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-content relative">
+            <button id="close-modal" aria-label="Yopish" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-transform hover:scale-105">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="h-64 sm:h-80 w-full bg-slate-200 overflow-hidden">
+                <img id="modal-img" src="" alt="Xonadon rasmi" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                        💧🔥 Suv va gazdan muammo yo'q
+                    </span>
+                    <span id="modal-price" class="text-xl sm:text-2xl font-extrabold text-blue-600"></span>
+                </div>
+                <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900"></h3>
+                <p id="modal-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed"></p>
+                <div id="modal-features" class="flex flex-wrap gap-3 pt-2 text-xs sm:text-sm text-slate-700 font-medium"></div>
+                <div class="pt-4">
+                    <button id="modal-select-btn" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold btn-glow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i> Shu uyni tanlash va ijaraga olish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Xabarnoma Konteyneri -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // Telegram Bot ma'lumotlari
+        const TELEGRAM_BOT_TOKEN = "8835351805:AAHLweaVNQczDDzvD4AGK_ZF5Wi_wIj2RkU";
+        const TELEGRAM_CHAT_ID = "-1005626265608";
+
+        // Ijara xonadonlari ma'lumotlar bazasi
+        const properties = [
+            {
+                id: 1,
+                title: "2 xonali shinam kvartira — Chilonzor",
+                price: "4 500 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+                rooms: "2 xona",
+                area: "62 m²",
+                wifi: "Wi-Fi bor",
+                ac: "Konditsioner",
+                desc: "Chilonzor tumani, metroga 5 daqiqalik masofada joylashgan yangi ta'mirlangan kvartira. Barcha mebel va maishiy texnikalar bilan jihozlangan."
+            },
+            {
+                id: 2,
+                title: "3 xonali zamonaviy uy — Yunusobod",
+                price: "6 200 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+                rooms: "3 xona",
+                area: "88 m²",
+                wifi: "Wi-Fi bor",
+                ac: "2 ta konditsioner",
+                desc: "Yunusobod 4-mavzeda joylashgan keng va yorug' xonadon. Oila uchun juda qulay, maktab va bog'cha yaqinida."
+            },
+            {
+                id: 3,
+                title: "1 xonali studiya — Samarqand markazi",
+                price: "3 400 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+                rooms: "1 xona",
+                area: "42 m²",
+                wifi: "Tezkor Wi-Fi",
+                ac: "Konditsioner",
+                desc: "Samarqand shahrining markazida joylashgan zamonaviy studiya. Talabalar va yosh oilalar uchun ajoyib tanlov."
+            },
+            {
+                id: 4,
+                title: "2 xonali yevro-ta'mir — Mirzo Ulug'bek",
+                price: "5 000 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
+                rooms: "2 xona",
+                area: "68 m²",
+                wifi: "Wi-Fi bor",
+                ac: "Konditsioner",
+                desc: "Buyuk Ipak Yo'li metrosi yaqinida, tinch va xavfsiz hududda joylashgan. Oshxona to'liq jihozlangan."
+            },
+            {
+                id: 5,
+                title: "4 xonali keng hovli — Buxoro",
+                price: "5 800 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+                rooms: "4 xona",
+                area: "140 m²",
+                wifi: "Wi-Fi bor",
+                ac: "Konditsioner",
+                desc: "Katta oila uchun mo'ljallangan shinam hovli. Avtoturargoh va yozgi dam olish joyi mavjud."
+            },
+            {
+                id: 6,
+                title: "2 xonali yangi bino — Farg'ona",
+                price: "3 800 000 so'm / oy",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+                rooms: "2 xona",
+                area: "60 m²",
+                wifi: "Wi-Fi bor",
+                ac: "Konditsioner",
+                desc: "Farg'ona shahrining markaziy ko'chasida joylashgan yangi ko'p qavatli uydagi kvartira."
+            }
+        ];
+
+        const grid = document.getElementById("properties-grid");
+        const selectDropdown = document.getElementById("selectedProperty");
+        const modal = document.getElementById("property-modal");
+        let currentModalProperty = null;
+
+        // Kvartiralarni sahifaga chiqarish
+        function renderProperties() {
+            grid.innerHTML = "";
+            properties.forEach((prop) => {
+                // Select dropdownni to'ldirish
+                const option = document.createElement("option");
+                option.value = `${prop.title} (${prop.price})`;
+                option.textContent = `${prop.title} — ${prop.price}`;
+                selectDropdown.appendChild(option);
+
+                // Karta HTML
+                const card = document.createElement("div");
+                card.className = "property-card reveal bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col";
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden cursor-pointer group" onclick="openModal(${prop.id})">
+                        <img src="${prop.image}" alt="${prop.title}"
+                            onerror="this.src='https://placehold.co/800x600/e2e8f0/475569?text=Xonadon+Rasmi'"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-500/95 text-white text-xs font-bold shadow-md backdrop-blur-sm">
+                            💧🔥 Suv va gazdan muammo yo'q
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-white/95 text-slate-900 text-xs font-bold shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-expand mr-1"></i> Kattalashtirish
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xl font-extrabold text-blue-600 mb-1">${prop.price}</div>
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug cursor-pointer hover:text-blue-600 transition-colors" onclick="openModal(${prop.id})">
+                                ${prop.title}
+                            </h3>
+                            <div class="flex flex-wrap gap-2 mt-3 text-xs font-medium text-slate-600">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100"><i class="fa-solid fa-door-open text-blue-500 mr-1"></i>${prop.rooms}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100"><i class="fa-solid fa-ruler-combined text-blue-500 mr-1"></i>${prop.area}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100"><i class="fa-solid fa-wifi text-blue-500 mr-1"></i>${prop.wifi}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100"><i class="fa-solid fa-snowflake text-blue-500 mr-1"></i>${prop.ac}</span>
+                            </div>
+                        </div>
+                        <button onclick="selectPropertyForRent('${prop.title} (${prop.price})')"
+                            class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check"></i> Tanlash / Ijaraga olish
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Xonadonni tanlab, formaga tushirish
+        function selectPropertyForRent(value) {
+            selectDropdown.value = value;
+            const formSection = document.getElementById("buyurtma");
+            formSection.scrollIntoView({ behavior: "smooth" });
+            showToast("Xonadon tanlandi! Endi ma'lumotlaringizni kiriting.", "info");
+        }
+
+        // Modalni ochish
+        function openModal(id) {
+            const prop = properties.find((p) => p.id === id);
+            if (!prop) return;
+            currentModalProperty = prop;
+
+            document.getElementById("modal-img").src = prop.image;
+            document.getElementById("modal-price").textContent = prop.price;
+            document.getElementById("modal-title").textContent = prop.title;
+            document.getElementById("modal-desc").textContent = prop.desc;
+            document.getElementById("modal-features").innerHTML = `
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100"><i class="fa-solid fa-door-open text-blue-600 mr-1.5"></i>${prop.rooms}</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100"><i class="fa-solid fa-ruler-combined text-blue-600 mr-1.5"></i>${prop.area}</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100"><i class="fa-solid fa-wifi text-blue-600 mr-1.5"></i>${prop.wifi}</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100"><i class="fa-solid fa-snowflake text-blue-600 mr-1.5"></i>${prop.ac}</span>
+            `;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        // Modalni yopish
+        function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        document.getElementById("close-modal").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.getElementById("modal-select-btn").addEventListener("click", () => {
+            if (currentModalProperty) {
+                closeModal();
+                selectPropertyForRent(`${currentModalProperty.title} (${currentModalProperty.price})`);
+            }
+        });
+
+        // Mobil menyu boshqaruvi
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // Telefon raqamini +998 bilan formatlash
+        const phoneInput = document.getElementById("phone");
+        phoneInput.addEventListener("input", (e) => {
+            let val = e.target.value;
+            if (!val.startsWith("+998")) {
+                val = "+998 " + val.replace(/^\+?998\s*/, "");
+            }
+            e.target.value = val;
+        });
+
+        // Toast xabarnoma funksiyasi (alert o'rniga)
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-red-600 text-white",
+                info: "bg-blue-600 text-white"
+            };
+            const icons = {
+                success: "fa-circle-check",
+                error: "fa-circle-exclamation",
+                info: "fa-circle-info"
+            };
+
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl ${colors[type]}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-lg"></i>
+                <span class="text-sm font-semibold">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(120%)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Formani Telegram botga yuborish
+        const bookingForm = document.getElementById("booking-form");
+        const submitBtn = document.getElementById("submit-btn");
+
+        bookingForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const selectedProperty = document.getElementById("selectedProperty").value;
+            const city = document.getElementById("city").value;
+
+            if (!firstName || !lastName || phone.length < 9 || !selectedProperty || !city) {
+                showToast("Iltimos, barcha maydonlarni to'liq to'ldiring!", "error");
+                return;
+            }
+
+            // Yuklanish holati
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Yuborilmoqda...`;
+
+            const messageText = `🏠 <b>Yangi Ijara Buyurtmasi!</b>\n\n` +
+                `👤 <b>Ism:</b> ${firstName}\n` +
+                `👤 <b>Familiya:</b> ${lastName}\n` +
+                `📞 <b>Telefon:</b> ${phone}\n` +
+                `🏢 <b>Tanlangan ijara:</b> ${selectedProperty}\n` +
+                `📍 <b>Shahar / Manzil:</b> ${city}\n` +
+                `💧🔥 <i>Suv va gazdan muammosiz</i>`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: messageText,
+                        parse_mode: "HTML"
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
+                    showToast("Buyurtmangiz muvaffaqiyatli yuborildi! Tez orada bog'lanamiz.", "success");
+                    bookingForm.reset();
+                    phoneInput.value = "+998 ";
+                } else {
+                    throw new Error(data.description || "Telegram API xatoligi");
+                }
+            } catch (error) {
+                console.error("Xatolik:", error);
+                showToast("Xatolik yuz berdi. Iltimos, qayta urinib ko'ring.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        });
+
+        // Scroll Reveal animatsiyasini ishga tushirish
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach((el) => observer.observe(el));
+        }
+
+        // Sahifa yuklanganda ishga tushirish
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProperties();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
